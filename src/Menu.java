@@ -35,16 +35,20 @@ public class Menu {
             }
 
             System.out.println("You are in " + mode + " mode.");
-            while (true){
+            while (true) {
+                int back = 0;
                 System.out.println("""
-                    Choose action:
-                    1.Add contact 
-                    2.Back               
-                    """);
+                        Choose action:
+                        1.Add contact 
+                        2.Back               
+                        """);
                 switch (inI.nextInt()) {
                     case 1 -> handleAddContact(flag);
-                    case 2-> {break;}
+                    case 2 -> back = 1;
                     default -> System.out.println("Invalid input");
+                }
+                if (back == 1) {
+                    break;
                 }
             }
         }
@@ -55,10 +59,24 @@ public class Menu {
         String name = inS.nextLine();
         System.out.println("Enter the number of your contact: ");
         String number = inS.nextLine();
+        try {
+            if (number.length() != 11) {
+                throw new Exception();
+            }
+        } catch (Exception e) {
+            System.err.println("Your contact number should have the exact length of 11.");
+            return;
+        }
+        try {
+            Integer.parseInt(number);
+        } catch (NumberFormatException e) {
+            System.err.println("Your contact number should contain just numbers.");
+            return;
+        }
         Contact contact = new Contact(name, number);
-        if (contactManager.addContact(contact, flag)){
+        if (contactManager.addContact(contact, flag)) {
             System.out.println("Added successfully");
-        }else {
+        } else {
             System.out.println("Some thing went wrong.");
         }
     }
